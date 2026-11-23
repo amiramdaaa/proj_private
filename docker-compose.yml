@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: ./bargyar-backend
+    image: bargyar-backend
+    ports:
+      - "8000:8000"
+    environment:
+      ALLOWED_ORIGINS: "http://localhost:3000,http://bargyarsepehr.ir,http://www.bargyarsepehr.ir,https://bargyarsepehr.ir,https://www.bargyarsepehr.ir"
+      MAX_LOADED_MODELS: "2"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./bargyar
+      args:
+        # خالی = همان دامنه‌ی سایت (/api). فقط برای تست روی لپ‌تاپ مقدار بدهید.
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-}
+    image: bargyar-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped

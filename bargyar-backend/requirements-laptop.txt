@@ -1,0 +1,3 @@
+# اجرای مستقیم روی لپ‌تاپ (بدون Docker): pip install -r requirements-laptop.txt
+# همان نسخه‌هایی که Docker هم نصب می‌کند، تا رفتار دو محیط یکی باشد.
+-r requirements.txt

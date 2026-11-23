@@ -1,0 +1,383 @@
+{
+  "potato": {
+    "name": "سیب‌زمینی",
+    "latin": "Solanum tuberosum",
+    "file": "potato_model.keras",
+    "preprocess": "none",
+    "classes": [
+      {
+        "name": "Bacteria",
+        "label_fa": "بیماری باکتریایی",
+        "healthy": false,
+        "severity": "high",
+        "description": "لکه‌های آب‌سوخته، زرد یا قهوه‌ای روی برگ دیده می‌شود و بافت برگ ممکن است نرم و بدبو شود. باکتری‌ها در هوای گرم و مرطوب سریع پخش می‌شوند."
+      },
+      {
+        "name": "Fungi",
+        "label_fa": "بیماری قارچی",
+        "healthy": false,
+        "severity": "medium",
+        "description": "لکه‌های قهوه‌ای یا خاکستری، گاهی با حلقه‌های هم‌مرکز یا کپک روی برگ دیده می‌شود. قارچ‌ها در رطوبت و برگ‌های خیس بیشتر رشد می‌کنند."
+      },
+      {
+        "name": "Healthy",
+        "label_fa": "برگ سالم",
+        "healthy": true,
+        "severity": "none",
+        "description": "برگ سیب‌زمینی سالم به نظر می‌رسد و نشانه‌ی مشخصی از بیماری دیده نمی‌شود."
+      },
+      {
+        "name": "Nematode",
+        "label_fa": "آسیب نماتد",
+        "healthy": false,
+        "severity": "medium",
+        "description": "نماتدها در ریشه زندگی می‌کنند. نشانه‌ی آن روی برگ زردی، ضعف و کوتولگی بوته است. برای اطمینان ریشه را بررسی کنید."
+      },
+      {
+        "name": "Pest",
+        "label_fa": "آسیب آفات",
+        "healthy": false,
+        "severity": "medium",
+        "description": "برگ سوراخ، جویده، پیچیده یا چسبناک شده است. معمولاً حشراتی مثل شته، سوسک برگ‌خوار یا کنه عامل آن‌اند. پشت برگ را هم نگاه کنید."
+      },
+      {
+        "name": "Phytophthora",
+        "label_fa": "فیتوفتورا (بلایت دیررس)",
+        "healthy": false,
+        "severity": "high",
+        "description": "لکه‌های تیره و آب‌سوخته روی برگ پیدا می‌شود و در هوای مرطوب پشت برگ کپک سفید دیده می‌شود. بسیار سریع پخش می‌شود و می‌تواند کل مزرعه را از بین ببرد."
+      },
+      {
+        "name": "Virus",
+        "label_fa": "بیماری ویروسی",
+        "healthy": false,
+        "severity": "high",
+        "description": "برگ موزاییکی، چروکیده یا پیچیده می‌شود و رنگ آن لکه‌لکه زرد و سبز است. ویروس درمان ندارد و معمولاً با شته منتقل می‌شود."
+      }
+    ]
+  },
+  "cucumber": {
+    "name": "خیار",
+    "latin": "Cucumis sativus",
+    "file": "cucumber_model.keras",
+    "preprocess": "none",
+    "classes": [
+      {
+        "name": "Anthracnose",
+        "label_fa": "آنتراکنوز",
+        "healthy": false,
+        "severity": "medium",
+        "description": "لکه‌های زرد تا قهوه‌ای گرد یا زاویه‌دار روی برگ دیده می‌شود که بعداً مرکزشان خشک و سوراخ می‌شود. بیماری قارچی است و در هوای مرطوب گسترش می‌یابد."
+      },
+      {
+        "name": "Bacterial Wilt",
+        "label_fa": "پژمردگی باکتریایی",
+        "healthy": false,
+        "severity": "high",
+        "description": "بوته ناگهان پژمرده می‌شود. اگر ساقه را ببرید و دو سر آن را از هم جدا کنید، رشته‌های چسبناک شیری‌رنگ دیده می‌شود. ناقل اصلی آن سوسک خیار است."
+      },
+      {
+        "name": "Belly Rot",
+        "label_fa": "پوسیدگی شکمی میوه",
+        "healthy": false,
+        "severity": "medium",
+        "description": "این بیماری روی میوه است، نه برگ: بخشی از میوه که با خاک تماس دارد قهوه‌ای و نرم می‌شود. (برای تشخیص بهتر از برگ عکس بگیرید.)"
+      },
+      {
+        "name": "Downy Mildew",
+        "label_fa": "سفیدک دروغی",
+        "healthy": false,
+        "severity": "high",
+        "description": "لکه‌های زرد زاویه‌دار که با رگبرگ محدود می‌شوند، و در پشت برگ کپک خاکستری تا بنفش دیده می‌شود. در هوای مرطوب و خنک بسیار سریع پخش می‌شود."
+      },
+      {
+        "name": "Fresh Cucumber",
+        "label_fa": "میوه‌ی سالم",
+        "healthy": true,
+        "severity": "none",
+        "description": "میوه‌ی خیار سالم به نظر می‌رسد. (برای بررسی بیماری، از برگ بوته هم عکس بگیرید.)"
+      },
+      {
+        "name": "Fresh Leaf",
+        "label_fa": "برگ سالم",
+        "healthy": true,
+        "severity": "none",
+        "description": "برگ خیار سالم به نظر می‌رسد و نشانه‌ی مشخصی از بیماری دیده نمی‌شود."
+      },
+      {
+        "name": "Gummy Stem Blight",
+        "label_fa": "سوختگی صمغی ساقه",
+        "healthy": false,
+        "severity": "high",
+        "description": "لکه‌های قهوه‌ای روی برگ و زخم‌هایی روی ساقه دیده می‌شود که از آن‌ها صمغ قهوه‌ای ترشح می‌شود. بیماری قارچی است."
+      },
+      {
+        "name": "Pythium Fruit Rot",
+        "label_fa": "پوسیدگی پیتیومی میوه",
+        "healthy": false,
+        "severity": "high",
+        "description": "این بیماری روی میوه است، نه برگ: میوه‌ی در تماس با خاک مرطوب آب‌سوخته و نرم می‌شود. (برای تشخیص بهتر از برگ عکس بگیرید.)"
+      }
+    ]
+  },
+  "eggplant": {
+    "name": "بادمجان",
+    "latin": "Solanum melongena",
+    "file": "eggplant_model.keras",
+    "preprocess": "none",
+    "classes": [
+      {
+        "name": "Healthy Leaf",
+        "label_fa": "برگ سالم",
+        "healthy": true,
+        "severity": "none",
+        "description": "برگ بادمجان سالم به نظر می‌رسد و نشانه‌ی مشخصی از بیماری دیده نمی‌شود."
+      },
+      {
+        "name": "Insect Pest Disease",
+        "label_fa": "آسیب آفات حشره‌ای",
+        "healthy": false,
+        "severity": "medium",
+        "description": "برگ سوراخ، جویده، پیچیده یا چسبناک شده است. معمولاً کک‌های برگ‌خوار، شته، سفیدبالک یا کنه عامل آن‌اند. پشت برگ را هم نگاه کنید."
+      },
+      {
+        "name": "Leaf Spot Disease",
+        "label_fa": "لکه برگی",
+        "healthy": false,
+        "severity": "medium",
+        "description": "لکه‌های قهوه‌ای گرد یا نامنظم، گاهی با هاله‌ی زرد، روی برگ دیده می‌شود. عامل آن معمولاً قارچ یا باکتری است و در هوای مرطوب گسترش می‌یابد."
+      },
+      {
+        "name": "Mosaic Virus Disease",
+        "label_fa": "ویروس موزائیک",
+        "healthy": false,
+        "severity": "high",
+        "description": "برگ‌ها لکه‌های زرد و سبز روشن و تیره (خال‌خالی) و تغییر شکل پیدا می‌کنند و رشد بوته کند می‌شود. بیماری ویروسی است و با شته، سفیدبالک و ابزار آلوده منتقل می‌شود."
+      },
+      {
+        "name": "Small Leaf Disease",
+        "label_fa": "بیماری برگ‌کوچک",
+        "healthy": false,
+        "severity": "high",
+        "description": "برگ‌ها کوچک، باریک و نزدیک هم می‌شوند و بوته بوته‌ای و کوتاه می‌ماند و میوه‌ی کمی می‌دهد. عامل آن معمولاً فیتوپلاسما است که با زنجرک منتقل می‌شود."
+      },
+      {
+        "name": "White Mold Disease",
+        "label_fa": "کپک سفید",
+        "healthy": false,
+        "severity": "high",
+        "description": "رشد پنبه‌ای سفید و پوسیدگی آبکی روی برگ و ساقه دیده می‌شود و بعداً دانه‌های سیاه (اسکلروت) ظاهر می‌شوند. در هوای خنک و بسیار مرطوب شایع است."
+      },
+      {
+        "name": "Wilt Disease",
+        "label_fa": "پژمردگی",
+        "healthy": false,
+        "severity": "high",
+        "description": "برگ‌ها زرد و پژمرده می‌شوند، اغلب از یک سمت بوته شروع می‌شود، و اگر ساقه را ببرید رگ‌های داخلش قهوه‌ای دیده می‌شود. عامل آن قارچ‌های خاکزاد (ورتیسیلیوم، فوزاریوم) یا باکتری است."
+      }
+    ]
+  },
+  "rice": {
+    "name": "برنج",
+    "latin": "Oryza sativa",
+    "file": "rice_disease_model.keras",
+    "preprocess": "none",
+    "classes": [
+      {
+        "name": "bacterial_leaf_blight",
+        "label_fa": "سوختگی باکتریایی برگ",
+        "healthy": false,
+        "severity": "medium",
+        "description": "نوارهای زرد و آب‌سوخته از نوک و حاشیه‌ی برگ شروع می‌شود و برگ خشک می‌شود. باکتری از راه آب و زخم‌ها پخش می‌شود."
+      },
+      {
+        "name": "brown_spot",
+        "label_fa": "لکه قهوه‌ای",
+        "healthy": false,
+        "severity": "medium",
+        "description": "لکه‌های بیضی قهوه‌ای با مرکز خاکستری روی برگ دیده می‌شود. معمولاً با ضعف تغذیه (به‌خصوص پتاسیم) و خاک فقیر مرتبط است."
+      },
+      {
+        "name": "healthy",
+        "label_fa": "برگ سالم",
+        "healthy": true,
+        "severity": "none",
+        "description": "برگ برنج سالم به نظر می‌رسد و نشانه‌ی مشخصی از بیماری دیده نمی‌شود."
+      },
+      {
+        "name": "leaf_blast",
+        "label_fa": "بلاست برگ",
+        "healthy": false,
+        "severity": "medium",
+        "description": "لکه‌های دوکی‌شکل با مرکز خاکستری و حاشیه‌ی قهوه‌ای روی برگ دیده می‌شود. در هوای مرطوب و با کود نیتروژن زیاد سریع گسترش می‌یابد."
+      },
+      {
+        "name": "leaf_scald",
+        "label_fa": "لیف اسکالد (برگ‌سوختگی)",
+        "healthy": false,
+        "severity": "medium",
+        "description": "لکه‌هایی با نوارهای روشن و تیره‌ی متناوب از نوک یا حاشیه‌ی برگ شروع می‌شود و برگ را می‌سوزاند. بیماری قارچی است."
+      },
+      {
+        "name": "narrow_brown_spot",
+        "label_fa": "لکه قهوه‌ای باریک",
+        "healthy": false,
+        "severity": "medium",
+        "description": "خط‌های کوتاه، باریک و قهوه‌ای موازی با رگبرگ روی برگ دیده می‌شود. بیماری قارچی است و معمولاً در پایان فصل شدیدتر می‌شود."
+      },
+      {
+        "name": "neck_blast",
+        "label_fa": "بلاست گردن",
+        "healthy": false,
+        "severity": "medium",
+        "description": "گردن خوشه قهوه‌ای تا سیاه می‌شود و می‌شکند و دانه‌ها پوک می‌مانند. بیماری قارچی است و در هوای مرطوب و خنک شدیدتر می‌شود."
+      },
+      {
+        "name": "rice_hispa",
+        "label_fa": "آفت هیسپا",
+        "healthy": false,
+        "severity": "medium",
+        "description": "حشره‌ی برنج‌خوار (سوسک هیسپا) سطح برگ را می‌خورد و نوارهای سفید و شفاف روی برگ می‌گذارد. این مورد آفت است، نه بیماری."
+      },
+      {
+        "name": "sheath_blight",
+        "label_fa": "سوختگی غلاف",
+        "healthy": false,
+        "severity": "medium",
+        "description": "لکه‌های بیضی خاکستری‌سبز روی غلاف برگ نزدیک سطح آب دیده می‌شود و به بالا گسترش می‌یابد. تراکم زیاد کشت و نیتروژن زیاد آن را تشدید می‌کند."
+      },
+      {
+        "name": "tungro",
+        "label_fa": "ویروس تونگرو",
+        "healthy": false,
+        "severity": "medium",
+        "description": "برگ‌ها زرد تا نارنجی می‌شوند و بوته کوتاه می‌ماند. بیماری ویروسی است و با زنجرک سبز منتقل می‌شود و درمان ندارد."
+      }
+    ]
+   
+  },
+  "sugarcane": {
+    "name": "نیشکر",
+    "latin": "Saccharum officinarum",
+    "file": "sugarcane_model.keras",
+    "preprocess": "none",
+    "classes": [
+      {
+        "name": "Healthy",
+        "label_fa": "برگ سالم",
+        "healthy": true,
+        "severity": "none",
+        "description": "برگ نیشکر سالم به نظر می‌رسد و نشانه‌ی مشخصی از بیماری دیده نمی‌شود."
+      },
+      {
+        "name": "Mosaic",
+        "label_fa": "موزائیک نیشکر",
+        "healthy": false,
+        "severity": "medium",
+        "description": "لکه‌های روشن و تیره‌ی سبز به‌صورت خطوط موازی با رگبرگ‌ها روی برگ دیده می‌شود. این بیماری ویروسی است و با شته و قلمه‌ی آلوده منتقل می‌شود."
+      },
+      {
+        "name": "RedRot",
+        "label_fa": "پوسیدگی قرمز",
+        "healthy": false,
+        "severity": "high",
+        "description": "این بیماری قارچی است. رگبرگ میانی برگ لکه‌ی قرمز پیدا می‌کند و برگ‌ها از نوک خشک می‌شوند. پوسیدگی داخل ساقه هم دیده می‌شود."
+      },
+      {
+        "name": "Rust",
+        "label_fa": "زنگ نیشکر",
+        "healthy": false,
+        "severity": "medium",
+        "description": "جوش‌های نارنجی تا قهوه‌ای زنگاری روی پشت برگ دیده می‌شود. بیماری در هوای مرطوب و گرم سریع‌تر گسترش می‌یابد."
+      },
+      {
+        "name": "Yellow",
+        "label_fa": "زردی برگ",
+        "healthy": false,
+        "severity": "medium",
+        "description": "رگبرگ میانی و بعد پهنک برگ زرد می‌شود، به‌خصوص در برگ‌های بالایی. علت آن می‌تواند ویروس زردی برگ (منتقل‌شده با شته) یا کمبود تغذیه و تنش آبی باشد."
+      }
+    ]
+  },
+  "cotton": {
+    "name": "پنبه",
+    "latin": "Gossypium hirsutum",
+    "framework": "torch",
+    "arch": "auto",
+    "file": "cotton_resnet.pth",
+    "image_size": 224,
+    "preprocess": "imagenet",
+    "classes": [
+      {
+        "name": "Aphids",
+        "label_fa": "شته",
+        "healthy": false,
+        "severity": "medium",
+        "description": "شته‌ها پشت برگ جمع می‌شوند، برگ پیچیده و چسبناک می‌شود و گاهی لایه‌ی سیاه دوده‌ای روی آن پیدا می‌شود. این مورد آفت است، نه بیماری."
+      },
+      {
+        "name": "Army worm",
+        "label_fa": "کرم برگ‌خوار",
+        "healthy": false,
+        "severity": "medium",
+        "description": "لاروها برگ را می‌جوند و سوراخ‌های نامنظم یا برگ‌های اسکلتی‌شده می‌گذارند. این مورد آفت است و می‌تواند سریع به کل بوته آسیب بزند."
+      },
+      {
+        "name": "Bacterial Blight",
+        "label_fa": "سوختگی باکتریایی",
+        "healthy": false,
+        "severity": "medium",
+        "description": "لکه‌های زاویه‌دار و آب‌سوخته روی برگ پیدا می‌شود که بعد قهوه‌ای و خشک می‌شود. باکتری از راه بذر، باران و زخم‌ها پخش می‌شود."
+      },
+      {
+        "name": "Cotton Boll Rot",
+        "label_fa": "پوسیدگی غوزه",
+        "healthy": false,
+        "severity": "medium",
+        "description": "غوزه‌ها قهوه‌ای تا سیاه می‌شوند و از داخل می‌پوسند و الیاف خراب می‌شود. رطوبت زیاد و آسیب حشرات به غوزه آن را تشدید می‌کند."
+      },
+      {
+        "name": "Curl Virus",
+        "label_fa": "ویروس پیچیدگی برگ",
+        "healthy": false,
+        "severity": "medium",
+        "description": "برگ‌ها به بالا یا پایین می‌پیچند، رگبرگ‌ها ضخیم می‌شوند و بوته کوتاه می‌ماند. بیماری ویروسی است و با سفیدبالک منتقل می‌شود و درمان ندارد."
+      },
+      {
+        "name": "Fussarium Wilt",
+        "label_fa": "پژمردگی فوزاریومی",
+        "healthy": false,
+        "severity": "medium",
+        "description": "برگ‌ها از پایین زرد و پژمرده می‌شوند و آوند ساقه قهوه‌ای می‌شود. عامل آن قارچی خاکزاد است و بوته‌ی آلوده معمولاً از بین می‌رود."
+      },
+      {
+        "name": "Green Cotton Boll",
+        "label_fa": "غوزه سبز (سالم)",
+        "healthy": true,
+        "severity": "none",
+        "description": "غوزه‌ی سبز و در حال رشد است و نشانه‌ی مشخصی از بیماری ندارد."
+      },
+      {
+        "name": "Healthy",
+        "label_fa": "برگ سالم",
+        "healthy": true,
+        "severity": "none",
+        "description": "برگ پنبه سالم به نظر می‌رسد و نشانه‌ی مشخصی از بیماری یا آفت دیده نمی‌شود."
+      },
+      {
+        "name": "Powdery mildew",
+        "label_fa": "سفیدک پودری",
+        "healthy": false,
+        "severity": "medium",
+        "description": "لکه‌های سفید پودری روی سطح برگ دیده می‌شود و بعد برگ زرد و خشک می‌شود. بیماری قارچی است و در هوای خشک همراه با رطوبت شبانه رشد می‌کند."
+      },
+      {
+        "name": "Target Spot",
+        "label_fa": "لکه هدفی",
+        "healthy": false,
+        "severity": "medium",
+        "description": "لکه‌های قهوه‌ای گرد با حلقه‌های هم‌مرکز (شبیه هدف تیراندازی) روی برگ دیده می‌شود و برگ‌ها می‌ریزند. بیماری قارچی است و در رطوبت زیاد شدیدتر می‌شود."
+      }
+    ]
+  }
+}

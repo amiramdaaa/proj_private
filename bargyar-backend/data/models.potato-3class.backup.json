@@ -1,0 +1,31 @@
+{
+  "potato_3class_backup": {
+    "name": "سیب‌زمینی",
+    "latin": "Solanum tuberosum",
+    "file": "potato_model.keras",
+    "preprocess": "rescale",
+    "classes": [
+      {
+        "name": "Early_Blight",
+        "label_fa": "بلایت زودرس",
+        "healthy": false,
+        "severity": "medium",
+        "description": "لکه‌های قهوه‌ای با حلقه‌های هم‌مرکز (شبیه هدف) روی برگ‌های پایینی دیده می‌شود. بیماری قارچی است و در هوای گرم و مرطوب و گیاه ضعیف بیشتر می‌شود."
+      },
+      {
+        "name": "Healthy",
+        "label_fa": "برگ سالم",
+        "healthy": true,
+        "severity": "none",
+        "description": "برگ سیب‌زمینی سالم به نظر می‌رسد و نشانه‌ی مشخصی از بیماری دیده نمی‌شود."
+      },
+      {
+        "name": "Late_Blight",
+        "label_fa": "بلایت دیررس",
+        "healthy": false,
+        "severity": "high",
+        "description": "لکه‌های تیره و آب‌سوخته روی برگ پیدا می‌شود و در هوای مرطوب پشت برگ کپک سفید دیده می‌شود. این بیماری بسیار سریع پخش می‌شود و می‌تواند کل مزرعه را از بین ببرد."
+      }
+    ]
+  }
+}

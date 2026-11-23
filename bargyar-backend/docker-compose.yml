@@ -1,0 +1,10 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # آدرس‌هایی که اجازه دارند به بک‌اند درخواست بدهند (با ویرگول جدا شده)
+      ALLOWED_ORIGINS: "http://localhost:3000,https://bargyarsepehr.ir,https://www.bargyarsepehr.ir,http://bargyarsepehr.ir"
+      MAX_LOADED_MODELS: "2"
+    restart: unless-stopped

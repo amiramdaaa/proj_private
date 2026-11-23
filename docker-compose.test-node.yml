@@ -1,0 +1,12 @@
+services:
+  proxy:
+    image: bargyar-frontend
+    pull_policy: never
+    command: ["node", "/proxy.js"]
+    volumes:
+      - ./proxy.js:/proxy.js:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+      - frontend
