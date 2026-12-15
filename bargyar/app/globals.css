@@ -266,3 +266,233 @@ details p { margin: .6rem 0 0; color: var(--muted); }
 .plant-count { color: var(--leaf-dark); font-weight: 700; font-size: .95rem; }
 .disease-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
 .disease-title { font-size: 1.15rem; margin: 0 0 .5rem; }
+
+/* ---------- صفحه‌ی اصلی، گفتگو و ویجت (تم سبز برگ‌یار) ---------- */
+.ba-app {
+  position: relative;
+  overflow-x: hidden;
+  min-block-size: 100dvh;
+  padding-block: 2.5rem 4rem;
+  color: #fff;
+  background: radial-gradient(120% 90% at 10% 0%, #2f7d4f 0%, #1f5a38 42%, #0e2820 100%);
+}
+.ba-app::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -10%;
+  inset-block-start: 20%;
+  inline-size: 40vmin;
+  block-size: 40vmin;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(143, 209, 138, 0.35), transparent 70%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.ba-hello { text-align: center; margin-block-end: 2.5rem; position: relative; }
+.ba-hello h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; max-inline-size: none; margin: 0.2rem 0 0; color: #fff; }
+.ba-sub { margin: 0; color: rgba(255, 255, 255, 0.75); }
+
+.ba-tiles { position: relative; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 1.25rem; }
+.ba-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.8rem;
+  min-block-size: 220px;
+  padding: 1.4rem;
+  border-radius: 24px;
+  color: #fff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(143, 209, 138, 0.3);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.ba-tile:hover,
+.ba-tile:focus-visible { transform: translateY(-4px); background: rgba(143, 209, 138, 0.18); border-color: rgba(143, 209, 138, 0.7); }
+.ba-tile--big { min-block-size: 300px; background: linear-gradient(160deg, rgba(143, 209, 138, 0.35), rgba(255, 255, 255, 0.06)); }
+.ba-tile h2 { margin: 0; font-size: 1.15rem; color: #fff; max-inline-size: none; }
+.ba-tile p { margin: 0.3rem 0 0; color: rgba(255, 255, 255, 0.8); font-size: 0.92rem; line-height: 1.8; max-inline-size: none; }
+.ba-tile-go { font-size: 0.9rem; color: #8fd18a; font-weight: 700; }
+.ba-tile-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 52px;
+  block-size: 52px;
+  border-radius: 16px;
+  color: #0e2820;
+  background: linear-gradient(135deg, #8fd18a, #e3b833);
+}
+@media (max-width: 800px) {
+  .ba-tiles { grid-template-columns: 1fr; }
+  .ba-tile { min-block-size: 160px; }
+  .ba-tile--big { min-block-size: 200px; }
+}
+
+.ba-chat { display: flex; flex-direction: column; gap: 1rem; max-inline-size: 820px; margin-inline: auto; position: relative; }
+.ba-chat--widget { flex: 1; min-block-size: 0; gap: 0.6rem; max-inline-size: none; margin: 0; }
+.ba-chat-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.ba-chat-head h1 { margin: 0; font-size: 1.5rem; color: #fff; max-inline-size: none; }
+
+/* منوی کشویی گیاه */
+.ba-select { position: relative; display: flex; align-items: center; gap: 0.6rem; }
+.ba-select-label { color: rgba(255, 255, 255, 0.85); font-weight: 600; }
+.ba-select-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-inline-size: 160px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 14px;
+  border: 1px solid rgba(143, 209, 138, 0.55);
+  background: linear-gradient(135deg, #3f9d66, #1f5a38);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.5);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.ba-select-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.55); }
+.ba-chev { transition: transform 0.2s ease; }
+.ba-chev.is-open { transform: rotate(180deg); }
+.ba-select-menu {
+  position: absolute;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-start: 0;
+  z-index: 70;
+  min-inline-size: 100%;
+  margin: 0;
+  padding: 0.4rem;
+  list-style: none;
+  border-radius: 16px;
+  border: 1px solid #c9d8cb;
+  background: #f4faf4;
+  box-shadow: 0 20px 40px -12px rgba(14, 40, 32, 0.55);
+  animation: ba-pop 0.16s ease-out;
+}
+.ba-select-opt {
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  color: #14342b;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ba-select-opt:hover,
+.ba-select-opt:focus-visible { background: #dff0df; outline: none; }
+.ba-select-opt.is-on { color: #fff; background: linear-gradient(135deg, #2f7d4f, #1f5a38); }
+@keyframes ba-pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+.ba-msgs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-block-size: 50vh;
+  max-block-size: 62vh;
+  overflow-y: auto;
+  padding: 1rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(143, 209, 138, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.ba-chat--widget .ba-msgs { flex: 1; min-block-size: 0; max-block-size: none; }
+.ba-row { display: flex; }
+.ba-row.user { justify-content: flex-start; }
+.ba-row.assistant { justify-content: flex-end; }
+.ba-bubble {
+  max-inline-size: 80%;
+  padding: 0.7rem 1rem;
+  border-radius: 18px;
+  white-space: pre-wrap;
+  line-height: 1.9;
+  font-size: 0.96rem;
+}
+.ba-bubble.user { color: #fff; background: linear-gradient(135deg, #3f9d66, #2f7d4f); border-end-start-radius: 4px; }
+.ba-bubble.assistant { color: #fff; background: rgba(143, 209, 138, 0.16); border: 1px solid rgba(143, 209, 138, 0.25); border-end-end-radius: 4px; }
+.ba-bubble.emergency { background: rgba(220, 60, 60, 0.35); border: 1px solid rgba(255, 120, 120, 0.6); }
+.ba-error { margin: 0; text-align: center; color: #ffb3b3; }
+
+.ba-input { display: flex; align-items: flex-end; gap: 0.6rem; }
+.ba-input textarea {
+  flex: 1;
+  resize: none;
+  max-block-size: 140px;
+  padding: 0.7rem 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(143, 209, 138, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font: inherit;
+}
+.ba-input textarea:focus { border-color: #8fd18a; outline: none; box-shadow: 0 0 0 3px rgba(143, 209, 138, 0.25); }
+.ba-input textarea::placeholder { color: rgba(255, 255, 255, 0.55); }
+.ba-input button {
+  padding: 0.7rem 1.3rem;
+  border: 0;
+  border-radius: 16px;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(135deg, #8fd18a, #2f7d4f);
+  box-shadow: 0 8px 18px -10px rgba(143, 209, 138, 0.8);
+}
+.ba-input button:hover:not(:disabled) { filter: brightness(1.06); }
+.ba-input button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.typing span {
+  display: inline-block;
+  inline-size: 6px;
+  block-size: 6px;
+  margin-inline: 2px;
+  border-radius: 50%;
+  background: #8fd18a;
+  animation: ba-blink 1.2s infinite both;
+}
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes ba-blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+
+.ba-fab {
+  position: fixed;
+  inset-block-end: 20px;
+  inset-inline-end: 20px;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  inline-size: 62px;
+  block-size: 62px;
+  border: 2px solid rgba(143, 209, 138, 0.6);
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, #3f9d66, #1f5a38);
+  box-shadow: 0 12px 30px -8px rgba(31, 90, 56, 0.85);
+}
+.ba-widget {
+  position: fixed;
+  inset-block-end: 94px;
+  inset-inline-end: 20px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  inline-size: min(380px, calc(100vw - 40px));
+  block-size: min(560px, calc(100dvh - 140px));
+  padding: 0.9rem;
+  border-radius: 24px;
+  color: #fff;
+  border: 1px solid rgba(143, 209, 138, 0.35);
+  background: linear-gradient(160deg, rgba(31, 90, 56, 0.97), rgba(14, 40, 32, 0.98));
+  box-shadow: 0 25px 60px -20px rgba(0, 0, 0, 0.6);
+}
+.ba-hidden { display: none !important; }
+.ba-widget-head { display: flex; align-items: center; justify-content: space-between; font-weight: 700; }
+.ba-widget-head button { border: 0; background: transparent; color: #8fd18a; font-size: 1.1rem; cursor: pointer; }

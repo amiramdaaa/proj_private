@@ -70,7 +70,13 @@ export default function Detector() {
     setError('');
     setLoading(true);
     try {
-      setResult(await diagnose({ image: file, plantSlug: plant }));
+      const res = await diagnose({ image: file, plantSlug: plant });
+      setResult(res);
+      window.dispatchEvent(
+        new CustomEvent('bargyar:diagnosis', {
+          detail: { plantSlug: plant, disease: res.disease, name: res.name, confidence: res.confidence },
+        }),
+      );
     } catch (e) {
       setError(e instanceof ApiError ? e.message : 'بررسی انجام نشد. دوباره تلاش کنید.');
     } finally {

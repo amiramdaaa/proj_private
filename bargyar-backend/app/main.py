@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .errors import register_error_handlers
-from .routers import health, plants
+from .routers import chat, health, plants
 from .settings import ALLOWED_ORIGINS
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
@@ -27,6 +27,7 @@ register_error_handlers(app)
 
 app.include_router(health.router, prefix=API_PREFIX)
 app.include_router(plants.router, prefix=API_PREFIX)
+app.include_router(chat.router, prefix=API_PREFIX)
 
 # نسخه‌های جایگزین آدرس: اگر وب‌سرور (nginx) پیشوند /api را حذف کند، بک‌اند باز هم جواب می‌دهد.
 #   /api/v1/plants  (آدرس اصلی)   /v1/plants   /plants

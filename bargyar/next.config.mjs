@@ -20,15 +20,16 @@ const baseConfig = {
 };
 
 export default function config(phase) {
+  const isDev = phase === PHASE_DEVELOPMENT_SERVER;
   return {
     ...baseConfig,
     env: {
-      // npm run dev: بک‌اند محلی (http://localhost:8000).
-      // نسخه‌ی نهایی (build): خالی = همان دامنه‌ی سایت. یعنی وقتی سایت روی http://bargyarsepehr.ir باز است
-      // درخواست‌ها به http://bargyarsepehr.ir/api/... می‌روند و وقتی روی https است به https://bargyarsepehr.ir/api/...
-      // برای آدرس دیگر، NEXT_PUBLIC_API_URL را در .env.local بنویسید.
+      // اولویت با متغیر محیطی است (.env.local یا build-arg).
+      // اگر ست نشده باشد:
+      //   npm run dev  -> http://localhost:8000  (بک‌اند لوکال)
+      //   build        -> ''  یعنی همان دامنه و /api از طریق nginx
       NEXT_PUBLIC_API_URL:
-        process.env.NEXT_PUBLIC_API_URL || (phase === PHASE_DEVELOPMENT_SERVER ? 'http://bargyarsepehr.ir/api' : ''),
+        process.env.NEXT_PUBLIC_API_URL ?? (isDev ? 'http://localhost:8000' : ''),
     },
   };
 }

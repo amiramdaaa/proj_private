@@ -83,7 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 name: COMPANY.legalName,
                 url: SITE.url,
                 logo: `${SITE.url}${LOGO}`,
-                email: COMPANY.email,
+                
                 telephone: main.href,
                 address: {
                   '@type': 'PostalAddress',
@@ -137,9 +137,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   {p.display}
                 </a>
               ))}
-              <a href={`mailto:${COMPANY.email}`} dir="ltr" className="ltr-text">
-                {COMPANY.email}
-              </a>
+              
               <address>{COMPANY.address.full}</address>
             </div>
           </div>

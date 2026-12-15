@@ -1,0 +1,163 @@
+diff --git a/bargyar/.env.example b/bargyar/.env.example
+index 6aea43f..0f82e7d 100644
+--- a/bargyar/.env.example
++++ b/bargyar/.env.example
+@@ -1,9 +1,11 @@
+ # آدرس نهایی سایت (برای canonical، sitemap و Open Graph).
+-# وقتی SSL فعال شد، http را به https تغییر دهید.
+-NEXT_PUBLIC_SITE_URL=http://bargyarsepehr.ir
++# روی لوکال می‌تواند http://localhost:3000 باشد.
++NEXT_PUBLIC_SITE_URL=http://localhost:3000
+ 
+-# آدرس بک‌اند (بدون /api). اگر این فایل نباشد:
+-#   npm run dev      ← http://localhost:8000
+-#   نسخه‌ی نهایی     ← خالی = همان دامنه‌ی سایت؛ درخواست‌ها به http://bargyarsepehr.ir/api/v1/... می‌رود
+-# روی لپ‌تاپ برای امتحان نسخه‌ی نهایی:
+-# NEXT_PUBLIC_API_URL=http://localhost:8000
++# بک‌اند (FastAPI) کجا اجراست؟ Next.js درخواست‌های /api/... را به این آدرس می‌فرستد.
++# لوکال بدون داکر:  http://localhost:8000   (پیش‌فرض، لازم نیست بنویسید)
++# داکر کامپوز:      http://backend:8000     (خودکار تنظیم می‌شود)
++BACKEND_URL=http://localhost:8000
++
++# معمولاً خالی بماند. (خالی = همان دامنه‌ی سایت، یعنی /api/v1/...)
++# NEXT_PUBLIC_API_URL=
+diff --git a/bargyar/Dockerfile b/bargyar/Dockerfile
+index abe2c90..3d44c5f 100644
+--- a/bargyar/Dockerfile
++++ b/bargyar/Dockerfile
+@@ -14,8 +14,11 @@ COPY . .
+ # These values are baked into the site at build time.
+ # If left empty, the production defaults in next.config.mjs are used (API: same domain as the site, /api/...)
+ ARG NEXT_PUBLIC_API_URL=
++# آدرس بک‌اند برای proxy داخلی Next (/api -> BACKEND_URL). داخل docker compose همان نام سرویس است.
++ARG BACKEND_URL=http://backend:8000
+ ARG NEXT_PUBLIC_SITE_URL=http://bargyarsepehr.ir
+ ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL} \
++    BACKEND_URL=${BACKEND_URL} \
+     NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
+ 
+ RUN npm run build
+diff --git a/bargyar/components/DevStatus.tsx b/bargyar/components/DevStatus.tsx
+index e4ca435..f9e77d9 100644
+--- a/bargyar/components/DevStatus.tsx
++++ b/bargyar/components/DevStatus.tsx
+@@ -3,16 +3,16 @@
+ import { useEffect, useState } from 'react';
+ 
+ type PlantInfo = { slug: string; available: boolean };
+-type State = 'unset' | 'checking' | 'ok' | 'down';
++type State = 'checking' | 'ok' | 'down';
+ 
+ /** فقط هنگام توسعه (npm run dev) در گوشه‌ی صفحه وضعیت اتصال به بک‌اند را نشان می‌دهد. */
+ export default function DevStatus() {
+-  const api = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '');
+-  const [state, setState] = useState<State>(api ? 'checking' : 'unset');
++  // خالی = همان دامنه‌ی سایت (/api/... که Next به بک‌اند می‌فرستد)
++  const api = (process.env.NEXT_PUBLIC_API_URL ?? '').replace(/\/$/, '');
++  const [state, setState] = useState<State>('checking');
+   const [found, setFound] = useState<{ ok: number; total: number }>({ ok: 0, total: 0 });
+ 
+   useEffect(() => {
+-    if (!api) return;
+     fetch(`${api}/api/v1/plants`)
+       .then((r) => r.json())
+       .then((list: PlantInfo[]) => {
+@@ -25,10 +25,9 @@ export default function DevStatus() {
+   if (process.env.NODE_ENV !== 'development') return null;
+ 
+   const text = {
+-    unset: 'NEXT_PUBLIC_API_URL تنظیم نشده. فایل .env.local را بررسی کنید و سایت را دوباره اجرا کنید.',
+     checking: 'در حال بررسی اتصال به بک‌اند…',
+-    ok: `بک‌اند وصل است (${api}). فایل مدل پیداشده: ${found.ok} از ${found.total}`,
+-    down: `به بک‌اند (${api}) نمی‌رسد. آیا روشن است؟ آدرس سایت با ALLOWED_ORIGINS یکی است؟`,
++    ok: `بک‌اند وصل است (${api || 'همین دامنه /api'}). فایل مدل پیداشده: ${found.ok} از ${found.total}`,
++    down: `به بک‌اند (${api || 'همین دامنه /api'}) نمی‌رسد. آیا روی پورت 8000 روشن است؟`,
+   }[state];
+ 
+   return (
+diff --git a/bargyar/docker-project/docker-compose.yml b/bargyar/docker-project/docker-compose.yml
+index a4ff213..69fbbbd 100644
+--- a/bargyar/docker-project/docker-compose.yml
++++ b/bargyar/docker-project/docker-compose.yml
+@@ -15,6 +15,8 @@ services:
+       args:
+         # خالی = آدرس نهایی (https://bargyarsepehr.ir). فقط برای تست روی لپ‌تاپ مقدار بدهید.
+         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-}
++        # Next.js درخواست‌های /api را داخل شبکه‌ی داکر به بک‌اند می‌فرستد (هم لوکال هم سرور)
++        BACKEND_URL: http://backend:8000
+     image: bargyar-frontend
+     ports:
+       - "3000:3000"
+diff --git a/bargyar/next.config.mjs b/bargyar/next.config.mjs
+index 1669c65..b72bc4f 100644
+--- a/bargyar/next.config.mjs
++++ b/bargyar/next.config.mjs
+@@ -1,10 +1,25 @@
+-import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js';
+-
+ /** @type {import('next').NextConfig} */
+-const baseConfig = {
++
++// آدرس بک‌اند (FastAPI). مرورگر هیچ‌وقت مستقیم به این آدرس نمی‌رود؛
++// Next.js درخواست‌های /api/... را خودش به اینجا می‌فرستد.
++//   اجرای لوکال (بدون داکر): http://localhost:8000
++//   داکر کامپوز:             http://backend:8000   (در docker-compose.yml تنظیم شده)
++// توجه: این مقدار هنگام build خوانده می‌شود.
++const BACKEND_URL = (process.env.BACKEND_URL || 'http://localhost:8000').replace(/\/+$/, '');
++
++const nextConfig = {
+   reactStrictMode: true,
+   poweredByHeader: false,
+   compress: true,
++  experimental: {
++    // تشخیص بیماری ممکن است طول بکشد؛ پیش‌فرض Next فقط ۳۰ ثانیه است
++    proxyTimeout: 120_000,
++  },
++  async rewrites() {
++    return [
++      { source: '/api/:path*', destination: `${BACKEND_URL}/api/:path*` },
++    ];
++  },
+   async headers() {
+     return [
+       {
+@@ -17,18 +32,13 @@ const baseConfig = {
+       },
+     ];
+   },
++  env: {
++    // خالی = درخواست‌ها به همان دامنه‌ای می‌روند که سایت از آن باز شده (/api/v1/...).
++    // در لوکال می‌شود localhost:3000/api → (rewrite) → localhost:8000
++    // روی سرور می‌شود bargyarsepehr.ir/api → nginx یا rewrite → بک‌اند
++    // فقط اگر می‌خواهید مرورگر مستقیم به یک آدرس دیگر بزند مقدار بدهید.
++    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || '',
++  },
+ };
+ 
+-export default function config(phase) {
+-  return {
+-    ...baseConfig,
+-    env: {
+-      // npm run dev: بک‌اند محلی (http://localhost:8000).
+-      // نسخه‌ی نهایی (build): خالی = همان دامنه‌ی سایت. یعنی وقتی سایت روی http://bargyarsepehr.ir باز است
+-      // درخواست‌ها به http://bargyarsepehr.ir/api/... می‌روند و وقتی روی https است به https://bargyarsepehr.ir/api/...
+-      // برای آدرس دیگر، NEXT_PUBLIC_API_URL را در .env.local بنویسید.
+-      NEXT_PUBLIC_API_URL:
+-        process.env.NEXT_PUBLIC_API_URL || (phase === PHASE_DEVELOPMENT_SERVER ? 'http://bargyarsepehr.ir/api' : ''),
+-    },
+-  };
+-}
++export default nextConfig;
+diff --git a/docker-compose.yml b/docker-compose.yml
+index da0a986..21333d7 100644
+--- a/docker-compose.yml
++++ b/docker-compose.yml
+@@ -15,6 +15,8 @@ services:
+       args:
+         # خالی = همان دامنه‌ی سایت (/api). فقط برای تست روی لپ‌تاپ مقدار بدهید.
+         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-}
++        # Next.js درخواست‌های /api را داخل شبکه‌ی داکر به بک‌اند می‌فرستد (هم لوکال هم سرور)
++        BACKEND_URL: http://backend:8000
+     image: bargyar-frontend
+     ports:
+       - "3000:3000"
