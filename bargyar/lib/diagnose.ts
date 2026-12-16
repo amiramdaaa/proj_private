@@ -4,6 +4,17 @@ export { ApiError } from './api';
 
 export type Severity = 'none' | 'low' | 'medium' | 'high';
 
+export type Treatment = {
+  /** نوع بیماری یا آفت */
+  category: string;
+  cause: string;
+  /** راهکارهای درمان و کنترل، هر مورد یک خط */
+  steps: string[];
+  /** verified | partially_verified | unverified | not_checked */
+  verification: string;
+  note: string;
+};
+
 export type DiagnosisResult = {
   disease: string;
   /** نام اصلی کلاس در مدل (انگلیسی) */
@@ -15,6 +26,8 @@ export type DiagnosisResult = {
   description: string;
   /** گزینه‌های بعدی مدل (اختیاری) */
   alternatives?: { disease: string; confidence: number }[];
+  /** راهکار درمان؛ برای برگ سالم یا بیماری بدون راهکار ثبت‌شده null است */
+  treatment?: Treatment | null;
 };
 
 type DiagnosisResponse = {
@@ -29,6 +42,7 @@ type DiagnosisResponse = {
   };
   confidence: number;
   alternatives: { index: number; name: string; label: string; confidence: number }[];
+  treatment?: Treatment | null;
 };
 
 /**
@@ -52,5 +66,6 @@ export async function diagnose({ image, plantSlug }: { image: File; plantSlug: s
     severity: r.disease.severity,
     description: r.disease.description,
     alternatives: r.alternatives.map((a) => ({ disease: a.label, confidence: a.confidence })),
+    treatment: r.treatment ?? null,
   };
 }

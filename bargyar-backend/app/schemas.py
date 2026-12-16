@@ -33,9 +33,18 @@ class Alternative(BaseModel):
     confidence: float
 
 
+class Treatment(BaseModel):
+    category: str = Field(default="", description="نوع بیماری یا آفت")
+    cause: str = ""
+    steps: list[str] = Field(description="راهکارهای درمان و کنترل، هر مورد یک خط")
+    verification: str = Field(description="verified | partially_verified | unverified | not_checked")
+    note: str = ""
+
+
 class Diagnosis(BaseModel):
     plant: str
     disease: Disease
+    treatment: Optional[Treatment] = None
     confidence: float = Field(ge=0, le=1, description="اطمینان مدل به نتیجه، بین ۰ و ۱")
     alternatives: list[Alternative]
 

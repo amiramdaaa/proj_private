@@ -109,11 +109,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="wrap bar">
             <Logo />
             <nav aria-label="منوی اصلی">
-              <Link href="/#detector">تشخیص بیماری</Link>
+              <Link href="/diagnose">تشخیص بیماری</Link>
+              <Link href="/chat">دستیار سلامت گیاه</Link>
               <Link href="/about">درباره ما</Link>
-              <Link href="/contact" className="nav-cta">
-                تماس با ما
-              </Link>
+              <Link href="/contact">تماس با ما</Link>
             </nav>
           </div>
         </header>

@@ -8,6 +8,7 @@ from ..predict import build_diagnosis, describe_class, prepare_image, probabilit
 from ..registry import get_config, get_model, model_path
 from ..schemas import Diagnosis, Disease, ErrorResponse, Plant, PlantDetail
 from ..settings import ALLOWED_TYPES, MAX_UPLOAD_BYTES
+from ..treatment import get_treatment
 
 log = logging.getLogger("bargyar")
 router = APIRouter(prefix="/plants", tags=["plants"])
@@ -127,4 +128,13 @@ def create_diagnosis(slug: str, image: UploadFile = File(..., description="عک�
         slug, preprocess, disease["name"], confidence * 100,
         ", ".join(f"{a['label']} {a['confidence'] * 100:.0f}%" for a in alternatives),
     )
-    return {"plant": slug, "disease": disease, "confidence": confidence, "alternatives": alternatives}
+    entry = classes[disease["index"]] if disease["index"] < len(classes) else None
+    raw_name = entry if isinstance(entry, str) else (entry or {}).get("name", "")
+    treatment = get_treatment(slug, raw_name)
+    return {
+        "plant": slug,
+        "disease": disease,
+        "confidence": confidence,
+        "alternatives": alternatives,
+        "treatment": treatment,
+    }

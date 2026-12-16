@@ -383,7 +383,7 @@
     "name": "پیاز",
     "latin": "Allium cepa",
     "file": "onion_disease_model.keras",
-    "preprocess": "rescale",
+    "preprocess": "none",
     "classes": [
       {
         "name": "Alternaria_D",
@@ -489,7 +489,7 @@
     "name": "گندم",
     "latin": "Triticum aestivum",
     "file": "wheat_disease_model.keras",
-    "preprocess": "rescale",
+    "preprocess": "none",
     "classes": [
       {
         "name": "BlackPoint",

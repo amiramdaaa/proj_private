@@ -93,11 +93,29 @@ export default function Detector() {
 
   const plantName = plants.find((p) => p.slug === plant)?.name;
 
+  /** چاپ فقط گزارش نتیجه؛ کاربر در پنجره‌ی چاپ «Save as PDF» را می‌زند. */
+  function savePdf(title: string) {
+    const prev = document.title;
+    document.title = title; // نام پیش‌فرض فایل PDF
+    const restore = () => {
+      document.title = prev;
+      window.removeEventListener('afterprint', restore);
+    };
+    window.addEventListener('afterprint', restore);
+    window.print();
+  }
+
   if (result) {
     const pct = Math.round(result.confidence * 100);
     const alts = (result.alternatives ?? []).filter((a) => a.confidence >= 0.05);
+    const t = result.treatment;
+    const reportDate = new Date().toLocaleDateString('fa-IR');
     return (
-      <section id="detector" className="sheet" aria-labelledby="result-title">
+      <section id="detector" className="sheet report" aria-labelledby="result-title">
+        <div className="print-only report-head">
+          <strong>گزارش تشخیص بیماری گیاه | برگ‌یار</strong>
+          <span>تاریخ: {reportDate}</span>
+        </div>
         <div className="result" ref={resultRef} tabIndex={-1}>
           <div className="result-photo">
             {preview && <img src={preview} alt={`عکس برگ ${plantName ?? ''} که بارگذاری کردید`} />}
@@ -131,12 +149,55 @@ export default function Detector() {
             )}
             <p>{result.description}</p>
 
-            <p className="note">
-              این نتیجه تخمینی است. برای اطمینان بیشتر با کارشناس کشاورزی مشورت کنید.
-            </p>
-            <button type="button" className="btn ghost" onClick={reset}>
-              بررسی برگ دیگر
-            </button>
+            {result.healthy ? (
+              <p className="treat-empty">برگ سالم به نظر می‌رسد و نیازی به درمان نیست. پایش منظم گیاه را ادامه دهید.</p>
+            ) : t ? (
+              <>
+                {t.cause && (
+                  <section className="treatment cause" aria-labelledby="cause-title">
+                    <h3 id="cause-title">دلیل رخداد بیماری</h3>
+                    <p className="treat-cause">{t.cause}</p>
+                    {t.category && <p className="muted treat-cat">نوع: {t.category}</p>}
+                  </section>
+                )}
+                <section className="treatment" aria-labelledby="treat-title">
+                  <h3 id="treat-title">روش‌های درمان و کنترل</h3>
+                  <ol className="treat-steps">
+                    {t.steps.map((s, i) => (
+                      <li key={i}>{s}</li>
+                    ))}
+                  </ol>
+                  {t.verification !== 'verified' && (
+                    <p className="note">
+                      بخشی از این اطلاعات هنوز کاملاً تأیید نشده است.
+                      {t.note ? ` ${t.note}` : ''}
+                    </p>
+                  )}
+                  <p className="note">
+                    در استفاده از سموم و داروها، برچسب محصول و دوز توصیه‌شده را رعایت کنید و برای انتخاب سم و زمان
+                    مصرف با گیاه‌پزشک یا کارشناس کشاورزی مشورت کنید.
+                  </p>
+                </section>
+              </>
+            ) : (
+              <p className="treat-empty">
+                برای این مورد هنوز راهکار درمانی ثبت نشده است. با کارشناس کشاورزی مشورت کنید یا از «دستیار سلامت
+                گیاه» بپرسید.
+              </p>
+            )}
+
+            <div className="result-actions no-print">
+              <button
+                type="button"
+                className="btn"
+                onClick={() => savePdf(`گزارش تشخیص - ${plantName ?? ''} - ${result.disease}`)}
+              >
+                ذخیره‌ی گزارش (PDF)
+              </button>
+              <button type="button" className="btn ghost" onClick={reset}>
+                بررسی برگ دیگر
+              </button>
+            </div>
           </div>
         </div>
       </section>

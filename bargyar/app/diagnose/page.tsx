@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Detector from '@/components/Detector';
-import ChatWidget from '@/components/ChatWidget';
 import JsonLd from '@/components/JsonLd';
 import LeafVeins from '@/components/LeafVeins';
 import Link from 'next/link';
@@ -154,7 +153,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <ChatWidget />
     </>
   );
 }

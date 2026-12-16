@@ -3,6 +3,8 @@ import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js';
 /** @type {import('next').NextConfig} */
 const baseConfig = {
   reactStrictMode: true,
+  // اگر سایت را با 127.0.0.1 باز می‌کنید، بدون این خط درخواست‌های داخلی next dev ممکن است «Failed to fetch» بدهند.
+  allowedDevOrigins: ['127.0.0.1', 'localhost'],
   poweredByHeader: false,
   compress: true,
   async headers() {
